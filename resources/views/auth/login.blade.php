@@ -25,8 +25,8 @@
             <div class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary">
                 <span class="material-symbols-outlined text-4xl">inventory_2</span>
             </div>
-            <h1 class="text-2xl font-bold text-center text-slate-900 dark:text-white tracking-tight">Admin Portal</h1>
-            <p class="text-slate-500 dark:text-slate-400 text-sm mt-2 text-center">Manage your inventory condition and history</p>
+            <h1 class="text-2xl font-bold text-center text-slate-900 dark:text-white tracking-tight">Ruang Kreatif Inventaris</h1>
+            <p class="text-slate-500 dark:text-slate-400 text-sm mt-2 text-center">Masuk ke akun admin Anda untuk mengelola</p>
         </div>
 
         <!-- Session Status -->
@@ -91,8 +91,7 @@
         <!-- Footer -->
         <div class="bg-slate-50 dark:bg-slate-800/50 py-4 px-8 border-t border-slate-100 dark:border-slate-800 text-center">
             <p class="text-xs text-slate-500 dark:text-slate-400">
-                Protected by enterprise grade security. <br />
-                <span class="opacity-70">ver 1.0.4</span>
+                Protected by <a href="https://school.ruangkreatif.com/" target="_blank" class="text-blue-600 hover:text-blue-800 hover:underline cursor-pointer">PT. Techno Innovation Group</a> <br />
             </p>
         </div>
     </div>

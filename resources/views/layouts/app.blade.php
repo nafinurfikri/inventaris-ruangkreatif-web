@@ -15,7 +15,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased" x-data="{ sidebarOpen: false }">
-        <div class="min-h-screen bg-gray-50 flex">
+        <div class="h-screen overflow-hidden bg-gray-50 flex">
             <!-- Sidebar Overlay (mobile) -->
             <div x-show="sidebarOpen" x-transition:enter="transition-opacity ease-linear duration-300"
                  x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
@@ -80,9 +80,9 @@
             </aside>
 
             <!-- Main Content -->
-            <div class="flex-1 flex flex-col min-w-0">
+            <div class="flex-1 flex flex-col min-w-0 overflow-y-auto w-full">
                 <!-- Top Bar -->
-                <header class="sticky top-0 z-30 flex items-center justify-between h-16 px-4 bg-white border-b border-gray-200 sm:px-6">
+                <header class="sticky top-0 z-30 flex items-center justify-between h-16 px-4 py-4 bg-white border-b border-gray-200 sm:px-6">
                     <!-- Hamburger (mobile) -->
                     <button @click="sidebarOpen = true" class="lg:hidden text-gray-500 hover:text-gray-700">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>

@@ -7,7 +7,7 @@
         <span class="text-gray-800 font-medium">Tambah Barang</span>
     </x-slot>
 
-    <div class="max-w-2xl">
+    <div class="w-full">
         <a href="{{ route('barang.index') }}" class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 mb-4">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
             Kembali ke Daftar Barang

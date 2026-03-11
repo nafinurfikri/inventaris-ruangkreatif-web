@@ -3,7 +3,7 @@
         <span class="text-gray-800 font-medium">Kategori</span>
     </x-slot>
 
-    <div class="max-w-3xl">
+    <div class="w-full">
         <h1 class="text-xl font-bold text-gray-800 mb-6">Kelola Kategori</h1>
 
         <!-- Form Tambah -->
