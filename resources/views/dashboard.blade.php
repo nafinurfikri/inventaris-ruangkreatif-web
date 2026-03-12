@@ -3,42 +3,110 @@
         <span class="text-gray-800 font-medium">Dashboard</span>
     </x-slot>
 
-    <!-- Stat Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
-            <div class="text-sm font-medium text-gray-500">Total Barang</div>
-            <div class="mt-1 text-3xl font-bold text-gray-800">{{ $totalBarang }}</div>
-        </div>
-        <a href="{{ route('barang.index', ['kondisi' => 'Baik']) }}" class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 hover:border-green-300 transition-colors">
-            <div class="text-sm font-medium text-green-600">Baik</div>
-            <div class="mt-1 text-3xl font-bold text-green-600">{{ $kondisiCounts['Baik'] }}</div>
-        </a>
-        <a href="{{ route('barang.index', ['kondisi' => 'Rusak Ringan']) }}" class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 hover:border-amber-300 transition-colors">
-            <div class="text-sm font-medium text-amber-600">Rusak Ringan</div>
-            <div class="mt-1 text-3xl font-bold text-amber-600">{{ $kondisiCounts['Rusak Ringan'] }}</div>
-        </a>
-        <a href="{{ route('barang.index', ['kondisi' => 'Rusak Berat']) }}" class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 hover:border-red-300 transition-colors">
-            <div class="text-sm font-medium text-red-600">Rusak Berat</div>
-            <div class="mt-1 text-3xl font-bold text-red-600">{{ $kondisiCounts['Rusak Berat'] }}</div>
-        </a>
-    </div>
+    <!-- Stats Card -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-8">
+              <!-- Stat 1: Total Items -->
+              <div class="bg-surface-light rounded-xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group hover:border-primary/30 transition-colors">
+                <div
+                  class="absolute right-0 top-0 h-24 w-24 bg-primary/5 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                <div class="relative z-10">
+                  <div class="flex items-center gap-2 text-slate-500 text-sm font-medium mb-2">
+                    <span class="material-symbols-outlined text-[20px]">dataset</span>
+                    Total Barang
+                  </div>
+                  <div class="flex items-end gap-3">
+                    <span class="text-3xl font-bold text-slate-900">{{ $totalBarang }}</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Stat 2: Baik -->
+              <a href="{{ route('barang.index', ['kondisi' => 'Baik']) }}" class="bg-surface-light rounded-xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group hover:border-green-500/30 transition-colors">
+                <div class="absolute right-0 top-0 h-24 w-24 bg-green-500/5 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                <div class="relative z-10">
+                  <div class="flex items-center gap-2 text-slate-500 text-sm font-medium mb-2">
+                    <span class="material-symbols-outlined text-[20px] text-green-600">check_circle</span>
+                    Baik
+                  </div>
+                  <div class="flex items-end gap-3">
+                    <span class="text-3xl font-bold text-slate-900">{{ $kondisiCounts['Baik'] }}</span>
+                  </div>
+                </div>
+              </a>
+              <!-- Stat 3: Rusak Ringan -->
+              <a href="{{ route('barang.index', ['kondisi' => 'Rusak Ringan']) }}" class="bg-surface-light rounded-xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group hover:border-amber-500/30 transition-colors">
+                <div class="absolute right-0 top-0 h-24 w-24 bg-amber-500/5 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                <div class="relative z-10">
+                  <div class="flex items-center gap-2 text-slate-500 text-sm font-medium mb-2">
+                    <span class="material-symbols-outlined text-[20px] text-amber-500">warning</span>
+                    Rusak Ringan
+                  </div>
+                  <div class="flex items-end gap-3">
+                    <span class="text-3xl font-bold text-slate-900">{{ $kondisiCounts['Rusak Ringan'] }}</span>
+                  </div>
+                </div>
+              </a>
+              <!-- Stat 4: Rusak Berat -->
+              <a href="{{ route('barang.index', ['kondisi' => 'Rusak Berat']) }}" class="bg-surface-light rounded-xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group hover:border-red-500/30 transition-colors">
+                <div
+                  class="absolute right-0 top-0 h-24 w-24 bg-red-500/5 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+                <div class="relative z-10">
+                  <div class="flex items-center gap-2 text-slate-500 text-sm font-medium mb-2">
+                    <span class="material-symbols-outlined text-[20px] text-red-500">error</span>
+                    Rusak Berat
+                  </div>
+                  <div class="flex items-end gap-3">
+                    <span class="text-3xl font-bold text-slate-900">{{ $kondisiCounts['Rusak Berat'] }}</span>
+                  </div>
+                </div>
+              </a>
+            </div>
 
     <!-- Barang per Kategori -->
     <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 mb-6">
-        <h2 class="text-sm font-semibold text-gray-800 mb-4">Barang per Kategori</h2>
+
+    <div class="flex justify-between items-center mb-5">
+        <h2 class="text-sm font-semibold text-gray-800">
+        Barang per Kategori
+        </h2>
+        <span class="text-xs font-medium bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full">
+        Total: {{ $totalBarang }} barang
+        </span>
+    </div>
+
+    <div class="space-y-4">
         @forelse($kategoriCounts as $kategori)
-            <div class="flex items-center gap-3 mb-3 last:mb-0">
-                <span class="text-sm text-gray-600 w-36 truncate">{{ $kategori->nama }}</span>
-                <div class="flex-1 bg-gray-100 rounded-full h-5 overflow-hidden">
-                    @if($totalBarang > 0)
-                        <div class="bg-blue-500 h-5 rounded-full transition-all" style="width: {{ ($kategori->barangs_count / $totalBarang) * 100 }}%"></div>
-                    @endif
-                </div>
-                <span class="text-sm font-medium text-gray-800 w-8 text-right">{{ $kategori->barangs_count }}</span>
+        @php
+            // Menghindari error division by zero
+            $percentage = $totalBarang > 0 ? ($kategori->barangs_count / $totalBarang) * 100 : 0;
+
+            // Hierarki Visual: Top 3 menggunakan biru gelap, sisanya biru pudar
+            $barColor = $loop->index < 3 ? 'bg-blue-600' : 'bg-blue-300';
+        @endphp
+
+        <div>
+            <div class="flex justify-between items-center mb-1.5">
+            <span class="text-sm font-medium text-gray-700 truncate pr-4">
+                {{ $kategori->nama }}
+            </span>
+            <span class="text-sm font-bold text-gray-900">
+                {{ $kategori->barangs_count }}
+            </span>
             </div>
+
+            <div class="w-full bg-gray-100 rounded-full h-2">
+            <div
+                class="{{ $barColor }} h-2 rounded-full transition-all duration-500 ease-out"
+                style="width: {{ $percentage }}%"
+            ></div>
+            </div>
+        </div>
+
         @empty
-            <p class="text-sm text-gray-500">Belum ada kategori.</p>
+        <div class="text-center py-6">
+            <p class="text-sm text-gray-500">Belum ada data barang di kategori apa pun.</p>
+        </div>
         @endforelse
+    </div>
     </div>
 
     <!-- Quick Actions -->

@@ -8,11 +8,14 @@
     </x-slot>
 
     <div class="max-w-3xl">
-        <div class="flex items-center justify-between mb-6">
-            <a href="{{ route('barang.index') }}" class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700">
+            <a href="{{ route('barang.index') }}" class="mb-6 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                 Kembali ke Daftar
             </a>
+
+        <div class="flex items-center justify-between mb-6">
+            <h1 class="text-xl font-bold text-gray-800 mb-6">Detail Barang</h1>
+
             <div class="flex items-center gap-2">
                 <a href="{{ route('barang.edit', $barang) }}" class="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
@@ -29,7 +32,6 @@
             </div>
         </div>
 
-        <h1 class="text-xl font-bold text-gray-800 mb-6">Detail Barang</h1>
 
         <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5">
             <div class="flex flex-col sm:flex-row gap-6">

@@ -15,7 +15,10 @@ class DashboardController extends Controller
             'Rusak Ringan' => Barang::where('kondisi', 'Rusak Ringan')->count(),
             'Rusak Berat' => Barang::where('kondisi', 'Rusak Berat')->count(),
         ];
-        $kategoriCounts = Kategori::withCount('barangs')->get();
+        $kategoriCounts = Kategori::withCount('barangs')
+        ->whereHas('barangs')
+        ->orderByDesc('barangs_count')
+        ->get();
 
         return view('dashboard', compact('totalBarang', 'kondisiCounts', 'kategoriCounts'));
     }
