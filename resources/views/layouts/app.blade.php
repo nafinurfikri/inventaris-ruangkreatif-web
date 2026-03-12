@@ -29,7 +29,7 @@
                    class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-auto lg:z-auto flex flex-col">
                 <!-- Logo -->
                 <div class="flex items-center gap-3 px-6 h-16 border-b border-gray-200">
-                    <span class="text-2xl">📦</span>
+                    <img src="/logo.png" alt="Logo " class="h-10 w-auto">
                     <div>
                         <h1 class="text-sm font-bold text-gray-800 leading-tight">Inventaris</h1>
                         <p class="text-xs text-gray-500 leading-tight">Ruang Kreatif</p>
@@ -97,9 +97,10 @@
 
                     <!-- User Info -->
                     <div class="flex items-center gap-2 text-sm text-gray-700">
-                        <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-semibold text-xs">
+                        {{-- <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-semibold text-xs">
                             {{ strtoupper(substr(Auth::user()->username, 0, 1)) }}
-                        </div>
+                        </div> --}}
+                        <img src="/logo.png" alt="" class="w-8 h-8 object-cover rounded-full border flex items-center justify-center">
                         <span class="hidden sm:inline font-medium">{{ Auth::user()->username }}</span>
                     </div>
                 </header>

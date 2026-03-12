@@ -1,5 +1,7 @@
 <x-app-layout>
     <x-slot name="breadcrumb">
+        <a href="{{ route('dashboard') }}" class="hover:text-gray-700">Dashboard</a>
+        <span class="mx-2 text-gray-400">/</span>
         <span class="text-gray-800 font-medium">Kategori</span>
     </x-slot>
 
@@ -22,7 +24,7 @@
         </div>
 
         <!-- Daftar Kategori -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden overflow-x-auto">
             <table class="w-full text-sm">
                 <thead class="bg-gray-50 border-b border-gray-200">
                     <tr>

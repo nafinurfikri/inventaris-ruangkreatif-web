@@ -40,7 +40,7 @@
     </div>
 
     <!-- Table -->
-    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden" id="table">
         <div class="overflow-x-auto">
             <table class="w-full text-sm">
                 <thead class="bg-gray-50 border-b border-gray-200">
@@ -96,7 +96,7 @@
 
         @if($barangs->hasPages())
             <div class="px-5 py-3 border-t border-gray-200">
-                {{ $barangs->links() }}
+                {{ $barangs->fragment('table')->links() }}
             </div>
         @endif
     </div>
