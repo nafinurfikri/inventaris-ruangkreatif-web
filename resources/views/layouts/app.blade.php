@@ -29,12 +29,12 @@
 
             <!-- Sidebar -->
             <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-                   class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-auto lg:z-auto flex flex-col">
+                   class="fixed inset-y-0 left-0 z-50 w-64 bg-gray border-r border-gray-200 transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-auto lg:z-auto flex flex-col">
                 <!-- Logo -->
                 <div class="flex items-center gap-3 px-6 h-16 border-b border-gray-200">
                     <img src="/logo.png" alt="Logo " class="h-10 w-auto">
                     <div>
-                        <h1 class="text-sm font-bold text-gray-800 leading-tight">Inventaris</h1>
+                        <h1 class="text-md font-bold text-gray-800 leading-tight">Inventaris</h1>
                         <p class="text-xs text-gray-500 leading-tight">Ruang Kreatif</p>
                     </div>
                 </div>
@@ -70,15 +70,39 @@
                     </x-sidebar-link>
                 </nav>
 
-                <!-- Logout -->
-                <div class="px-4 py-4 border-t border-gray-200">
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="flex items-center gap-3 w-full px-3 py-2 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-100 hover:text-gray-900 transition-colors">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-                            Logout
-                        </button>
-                    </form>
+                <!-- User Dropdown -->
+                <div class="px-4 py-4" x-data="{ userMenuOpen: false }" @click.away="userMenuOpen = false">
+                    <div x-show="userMenuOpen" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-1" class="mb-2 bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
+                        <div class="flex items-center justify-between w-full px-3 py-2 text-sm text-gray-700 border-b border-gray-200 bg-gray-50">
+                            <span class="flex items-center gap-2 min-w-0">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-semibold text-xs">{{ strtoupper(substr(Auth::user()->username, 0, 1)) }}</div>
+                                <div class="flex flex-col min-w-0">
+                                    <span class="font-medium truncate">{{ Auth::user()->name }}</span>
+                                    <span class="text-xs text-gray-500 truncate">Administrator</span>
+                                </div>
+                            </span>
+                        </div>
+                        <a href="{{ route('settings') }}" class="flex items-center gap-3 w-full px-3 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors border-b border-gray-100">
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Pengaturan
+                        </a>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="flex items-center gap-3 w-full px-3 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                                 Keluar
+                            </button>
+                        </form>
+                    </div>
+
+                    <button type="button" @click="userMenuOpen = !userMenuOpen" class="flex items-center justify-between w-full px-3 py-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 focus:bg-gray-100 transition-colors">
+                        <span class="flex items-center gap-2 min-w-0">
+                        <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-semibold text-xs">{{ strtoupper(substr(Auth::user()->username, 0, 1)) }}
+                        </div>
+                            <span class="font-medium truncate">{{ Auth::user()->name }}</span>
+                        </span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-expand" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M3.646 9.146a.5.5 0 0 1 .708 0L8 12.793l3.646-3.647a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 0-.708m0-2.292a.5.5 0 0 0 .708 0L8 3.207l3.646 3.647a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 0 0 0 .708"/></svg>
+                    </button>
                 </div>
             </aside>
 
@@ -97,19 +121,10 @@
                             {{ $breadcrumb }}
                         @endisset
                     </div>
-
-                    <!-- User Info -->
-                    <div class="flex items-center gap-2 text-sm text-gray-700">
-                        {{-- <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-semibold text-xs">
-                            {{ strtoupper(substr(Auth::user()->username, 0, 1)) }}
-                        </div> --}}
-                        <img src="/logo.png" alt="" class="w-8 h-8 object-cover rounded-full border flex items-center justify-center">
-                        <span class="hidden sm:inline font-medium">{{ Auth::user()->username }}</span>
-                    </div>
                 </header>
 
                 <!-- Page Content -->
-                <main class="flex-1 p-4 sm:p-6">
+                <main class="flex-1 p-4 sm:p-6 bg-gray-50">
                     <!-- Toast Notification -->
                     @if(session('success'))
                         <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 3000)"
