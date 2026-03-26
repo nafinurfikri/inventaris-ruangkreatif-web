@@ -12,7 +12,10 @@ class AdminSeeder extends Seeder
     {
         User::updateOrCreate(
             ['username' => 'admin'],
-            ['password' => Hash::make('password')]
+            [
+                'name' => 'Admin',
+                'password' => Hash::make('12345678'),
+            ]
         );
     }
 }
