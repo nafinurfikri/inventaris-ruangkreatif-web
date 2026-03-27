@@ -77,7 +77,7 @@
                     <div x-show="userMenuOpen" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 -translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-1" class="mb-2 bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
                         <div class="flex items-center justify-between w-full px-3 py-2 text-sm text-gray-700 border-b border-gray-200 bg-gray-50">
                             <span class="flex items-center gap-2 min-w-0">
-                                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-semibold text-xs">{{ strtoupper(substr(Auth::user()->username, 0, 1)) }}</div>
+                                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-semibold text-xs">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}</div>
                                 <div class="flex flex-col min-w-0">
                                     <span class="font-medium truncate">{{ Auth::user()->name }}</span>
                                     <span class="text-xs text-gray-500 truncate">Administrator</span>
@@ -99,7 +99,7 @@
 
                     <button type="button" @click="userMenuOpen = !userMenuOpen" class="flex items-center justify-between w-full px-3 py-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 focus:bg-gray-100 transition-colors">
                         <span class="flex items-center gap-2 min-w-0">
-                        <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-semibold text-xs">{{ strtoupper(substr(Auth::user()->username, 0, 1)) }}
+                        <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-semibold text-xs">{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                         </div>
                             <span class="font-medium truncate">{{ Auth::user()->name }}</span>
                         </span>
