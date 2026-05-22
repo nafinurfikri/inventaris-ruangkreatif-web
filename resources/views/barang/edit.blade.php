@@ -1,7 +1,5 @@
 <x-app-layout>
     <x-slot name="breadcrumb">
-        <a href="{{ route('dashboard') }}" class="hover:text-gray-700">Dashboard</a>
-        <span class="mx-2 text-gray-400">/</span>
         <a href="{{ route('barang.index') }}" class="hover:text-gray-700">Data Barang</a>
         <span class="mx-2 text-gray-400">/</span>
         <span class="text-gray-800 font-medium">Edit Barang</span>

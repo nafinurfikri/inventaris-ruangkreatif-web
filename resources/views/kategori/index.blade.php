@@ -1,25 +1,46 @@
 <x-app-layout>
     <x-slot name="breadcrumb">
-        <a href="{{ route('dashboard') }}" class="hover:text-gray-700">Dashboard</a>
-        <span class="mx-2 text-gray-400">/</span>
         <span class="text-gray-800 font-medium">Kategori</span>
     </x-slot>
 
     <div class="w-full">
-        <h1 class="text-xl font-bold text-gray-800 mb-6">Kelola Kategori</h1>
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+            <h1 class="text-xl font-bold text-gray-800">Kelola Kategori</h1>
+            <button type="button" @click="$dispatch('open-modal', 'add-kategori')" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                Tambah Kategori
+            </button>
+        </div>
 
-        <!-- Form Tambah -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 mb-6">
-            <h2 class="text-sm font-semibold text-gray-700 mb-3">Tambah Kategori Baru</h2>
-            <form action="{{ route('kategori.store') }}" method="POST" class="flex gap-3">
+        <!-- Modal untuk tambah kategori -->
+        <x-modal name="add-kategori" :show="false" maxWidth="md" focusable>
+            <div class="px-6 py-4">
+                <h2 class="text-lg font-semibold text-gray-900">Tambah Kategori</h2>
+            </div>
+            <form action="{{ route('kategori.store') }}" method="POST" class="px-6 pb-6">
                 @csrf
-                <div class="flex-1">
-                    <input type="text" name="nama" value="{{ old('nama') }}" placeholder="Nama kategori..." class="w-full rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500" required>
-                    @error('nama')
-                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                    @enderror
+                <div>
+                    <x-input-label for="nama_kategori" value="Nama Kategori" />
+                    <x-text-input id="nama_kategori" name="nama" type="text" class="mt-2 block w-full" placeholder="Tambah Kategori..." required />
                 </div>
-                <button type="submit" class="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors">Simpan</button>
+                <div class="mt-5 flex items-center justify-end gap-2">
+                    <x-secondary-button type="button" @click="$dispatch('close-modal', 'add-kategori')">Batal</x-secondary-button>
+                    <x-primary-button>Simpan</x-primary-button>
+                </div>
+            </form>
+        </x-modal>
+
+       <!-- Search & Filter -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4 mb-4">
+            <form action="{{ route('kategori.index') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
+                <div class="flex-1">
+                    <div class="relative">
+                        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari Kategori..." class="w-full pl-10 pr-4 py-2 rounded-lg border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500">
+                    </div>
+                </div>
+                <button type="submit" class="px-4 py-2 bg-gray-100 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-200 transition-colors">Cari</button>
             </form>
         </div>
 
@@ -36,25 +57,15 @@
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($kategoris as $index => $kategori)
-                        <tr x-data="{ editing: false }">
+                        <tr>
                             <td class="px-5 py-3 text-gray-600">{{ $index + 1 }}</td>
                             <td class="px-5 py-3">
-                                <!-- View Mode -->
-                                <span x-show="!editing" class="text-gray-800">{{ $kategori->nama }}</span>
-
-                                <!-- Edit Mode -->
-                                <form x-show="editing" action="{{ route('kategori.update', $kategori) }}" method="POST" class="flex gap-2" x-cloak>
-                                    @csrf
-                                    @method('PUT')
-                                    <input type="text" name="nama" value="{{ $kategori->nama }}" class="flex-1 rounded border-gray-300 text-sm focus:border-blue-500 focus:ring-blue-500 py-1 px-2" required>
-                                    <button type="submit" class="text-blue-600 hover:text-blue-800 text-xs font-medium">Simpan</button>
-                                    <button type="button" @click="editing = false" class="text-gray-500 hover:text-gray-700 text-xs font-medium">Batal</button>
-                                </form>
+                                <span class="text-gray-800">{{ $kategori->nama }}</span>
                             </td>
                             <td class="px-5 py-3 text-center text-gray-600">{{ $kategori->barangs_count }}</td>
                             <td class="px-5 py-3 text-center">
-                                <div class="flex items-center justify-center gap-2" x-show="!editing">
-                                    <button @click="editing = true" class="text-blue-600 hover:text-blue-800" title="Edit">
+                                <div class="flex items-center justify-center gap-2">
+                                    <button type="button" @click="$dispatch('open-modal', 'edit-kategori-{{ $kategori->id }}')" class="text-blue-600 hover:text-blue-800" title="Edit">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                     </button>
                                     <form action="{{ route('kategori.destroy', $kategori) }}" method="POST" onsubmit="return confirm('Yakin hapus kategori {{ $kategori->nama }}?')">
@@ -65,6 +76,25 @@
                                         </button>
                                     </form>
                                 </div>
+
+                                <!-- Modal untuk edit kategori -->
+                                <x-modal name="edit-kategori-{{ $kategori->id }}" :show="false" maxWidth="md" focusable>
+                                    <div class="px-6 py-4 text-left">
+                                        <h2 class="text-lg font-semibold text-gray-900">Edit Kategori</h2>
+                                    </div>
+                                    <form action="{{ route('kategori.update', $kategori) }}" method="POST" class="px-6 pb-6 text-left">
+                                        @csrf
+                                        @method('PUT')
+                                        <div>
+                                            <x-input-label for="nama_kategori_{{ $kategori->id }}" value="Nama Kategori" />
+                                            <x-text-input id="nama_kategori_{{ $kategori->id }}" name="nama" type="text" class="mt-2 block w-full" value="{{ $kategori->nama }}" x-on:open-modal.window="$event.detail == 'edit-kategori-{{ $kategori->id }}' ? setTimeout(() => $el.select(), 50) : null" required />
+                                        </div>
+                                        <div class="mt-5 flex items-center justify-end gap-2">
+                                            <x-secondary-button type="button" @click="$dispatch('close-modal', 'edit-kategori-{{ $kategori->id }}')">Batal</x-secondary-button>
+                                            <x-primary-button>Simpan</x-primary-button>
+                                        </div>
+                                    </form>
+                                </x-modal>
                             </td>
                         </tr>
                     @empty

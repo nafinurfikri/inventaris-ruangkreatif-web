@@ -50,7 +50,7 @@ class BarangController extends Controller
             'spesifikasi' => 'required|string',
             'keterangan' => 'nullable|string',
             'kondisi' => 'required|in:Baik,Rusak Ringan,Rusak Berat',
-            'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:10240',
         ]);
 
         if ($request->hasFile('gambar')) {
@@ -83,7 +83,7 @@ class BarangController extends Controller
             'spesifikasi' => 'required|string',
             'keterangan' => 'nullable|string',
             'kondisi' => 'required|in:Baik,Rusak Ringan,Rusak Berat',
-            'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:10240',
         ]);
 
         if ($request->hasFile('gambar')) {

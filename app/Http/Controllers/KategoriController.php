@@ -7,9 +7,16 @@ use Illuminate\Http\Request;
 
 class KategoriController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $kategoris = Kategori::withCount('barangs')->orderBy('nama')->get();
+        $kategoris = Kategori::withCount('barangs')
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $search = $request->search;
+                $query->where('nama', 'like', "%{$search}%");
+            })
+            ->orderBy('nama')
+            ->get();
+
         return view('kategori.index', compact('kategoris'));
     }
 

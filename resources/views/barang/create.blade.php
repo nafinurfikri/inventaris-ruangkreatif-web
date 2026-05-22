@@ -1,7 +1,5 @@
 <x-app-layout>
     <x-slot name="breadcrumb">
-        <a href="{{ route('dashboard') }}" class="hover:text-gray-700">Dashboard</a>
-        <span class="mx-2 text-gray-400">/</span>
         <a href="{{ route('barang.index') }}" class="hover:text-gray-700">Data Barang</a>
         <span class="mx-2 text-gray-400">/</span>
         <span class="text-gray-800 font-medium">Tambah Barang</span>
@@ -76,7 +74,7 @@
 
                 <input type="file" name="gambar" id="gambar" accept="image/jpeg,image/png" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
                        @change="preview = URL.createObjectURL($event.target.files[0])">
-                <p class="mt-1 text-xs text-gray-500">Max 2MB, format JPG/PNG</p>
+                <p class="mt-1 text-xs text-gray-500">Max 10MB, format JPG,PNG,JPEG</p>
                 @error('gambar') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
 
                 <div x-show="preview" class="mt-3" x-cloak>
