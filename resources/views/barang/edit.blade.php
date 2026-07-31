@@ -94,9 +94,14 @@
             <!-- Actions -->
             <div class="flex items-center gap-3">
                 <a href="{{ route('barang.index') }}" class="px-4 py-2 bg-white text-gray-700 text-sm font-medium rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors">Batal</a>
-                <button type="submit" class="px-6 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors">
-                    💾 Simpan Perubahan
-                </button>
+                <x-primary-button
+                    type="button"
+                    class="gap-2"
+                    onclick="window.location='{{ route('barang.edit', $barang) }}'"
+                >
+                    <span class="material-symbols-outlined text-[18px]">file_save</span>
+                    Simpan Perubahan
+                </x-primary-button>
             </div>
         </form>
     </div>
