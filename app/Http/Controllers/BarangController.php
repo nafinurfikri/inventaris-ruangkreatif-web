@@ -86,7 +86,14 @@ class BarangController extends Controller
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:10240',
         ]);
 
-        if ($request->hasFile('gambar')) {
+        $removeGambar = $request->boolean('remove_gambar');
+
+        if ($removeGambar) {
+            if ($barang->gambar) {
+                Storage::disk('public')->delete($barang->gambar);
+            }
+            $validated['gambar'] = null;
+        } elseif ($request->hasFile('gambar')) {
             if ($barang->gambar) {
                 Storage::disk('public')->delete($barang->gambar);
             }
